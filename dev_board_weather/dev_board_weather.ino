@@ -44,18 +44,18 @@ void loop()
     for (int i = 0; i < city.length(); i++) {
       char c = city[i];
       // Only allow standard printable ASCII characters (letters, spaces, hyphens)
-      if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || c == ' ' || c == '-') {
+      if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || c == ' ' || c == '_') {
         cleanCity += c;
       }
     }
 
     if (!cleanCity || cleanCity.length() < 2) {
-      Serial.println("ERR:  "+cleanCity);
-      return; // Do not send a broken request to Heroku
+      // Serial.println("ERR:  "+cleanCity);
+      // return; 
     }
 
     // URL-encode spaces just in case (e.g., "New York" -> "New%20York")
-    cleanCity.replace(" ", "%20");
+    cleanCity.replace("_", "%20");
 
 
     String url = "https://portfolio-ai-99cb0016d38f.herokuapp.com/flipper/city?city="+cleanCity;
